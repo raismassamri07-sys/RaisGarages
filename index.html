@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RaisGarage — Sparepart Motor Original</title>
+<meta name="description" content="Toko online sparepart motor: oli, kampas rem, v-belt, aki, ban, dan lampu. Original, harga bersaing, pengiriman cepat." />
+<link rel="stylesheet" href="style.css" />
+
+<!-- ============ Google Analytics (DUMMY — placeholder ID) ============
+     Ganti G-XXXXXXXXXX dengan Measurement ID asli sebelum production.
+     Event yang dilacak lewat gtag('event', ...) di app.js:
+       search, view_item, add_to_cart, remove_from_cart, begin_checkout, purchase
+     Metrik yang dipantau: bounce rate, conversion rate (purchase / session),
+     cart abandonment (begin_checkout tanpa purchase), produk terpopuler (view_item). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🏍️ Rais<span>Garage</span></div>
+      <nav class="main-nav">
+        <a href="#home" onclick="showView('home')">Home</a>
+        <a href="#produk" onclick="showView('home')">Produk</a>
+        <a href="#kategori" onclick="showView('home')">Kategori</a>
+        
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="cart-btn" id="cartOpenBtn">
+          🛒 Keranjang <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ======================= HOME VIEW ======================= -->
+  <div class="view active" id="view-home">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-tag mono">● BENGKEL PARTNER RESMI</span>
+          <h1>Sparepart motor,<br><em>siap pasang</em> hari ini.</h1>
+          <p>Oli, kampas rem, v-belt, aki, sampai ban — semua asli, dicek satu-satu sebelum dikirim. Pesan sekarang, motor jalan lagi besok.</p>
+          <div class="hero-actions">
+            <a href="#produk" class="btn" onclick="document.getElementById('produk').scrollIntoView()">Lihat Produk</a>
+            <a href="#kategori" class="btn btn-outline" onclick="document.getElementById('kategori').scrollIntoView()">Cari per Kategori</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-title">STATUS TOKO — HARI INI</div>
+          <div class="hero-stat"><span>Produk tersedia</span><b>9 item</b></div>
+          <div class="hero-stat"><span>Pengiriman</span><b>1–2 hari</b></div>
+          <div class="hero-stat"><span>Gratis ongkir</span><b>min. Rp 300rb</b></div>
+          <div class="hero-stat"><span>Garansi produk</span><b>100% original</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATEGORI -->
+    <section id="kategori" class="kategori">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Jelajah</span>
+            <h2>Kategori</h2>
+          </div>
+        </div>
+        <div class="kategori-list" id="kategoriList"></div>
+      </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="produk">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Katalog</span>
+            <h2>Produk Unggulan</h2>
+          </div>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="searchInput" placeholder="Cari nama produk atau kode part…" aria-label="Cari produk" />
+        </div>
+
+        <div class="produk-grid" id="produkGrid"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================= CHECKOUT VIEW ======================= -->
+  <div class="view" id="view-checkout">
+    <div class="checkout-wrap">
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <h2 style="margin-bottom:18px;font-size:1.2rem;">Data Pengiriman</h2>
+
+        <div class="form-group">
+          <label for="ckNama">Nama Penerima</label>
+          <input type="text" id="ckNama" placeholder="Nama lengkap" />
+          <div class="field-error"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ckTelepon">No. Telepon</label>
+            <input type="tel" id="ckTelepon" placeholder="08123456789" />
+            <div class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="ckKota">Kota</label>
+            <input type="text" id="ckKota" placeholder="Bandung" />
+            <div class="field-error"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ckAlamat">Alamat Lengkap</label>
+          <textarea id="ckAlamat" placeholder="Jalan, nomor rumah, kecamatan, kode pos"></textarea>
+          <div class="field-error"></div>
+        </div>
+
+        <h2 style="margin:22px 0 14px;font-size:1.2rem;">Metode Pembayaran</h2>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="qris" checked /> QRIS (simulasi Midtrans)
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="va" /> Virtual Account Bank (simulasi Midtrans)
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" /> Bayar di Tempat (COD)
+          </label>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;text-align:center;">Buat Pesanan</button>
+        <button type="button" class="btn btn-outline" id="backToShopBtn" style="width:100%;text-align:center;margin-top:10px;color:var(--ink);border-color:var(--paper-line);">← Kembali Belanja</button>
+      </form>
+
+      <div class="order-summary">
+        <h2 style="margin-bottom:16px;font-size:1.1rem;">Ringkasan Pesanan</h2>
+        <div id="checkoutLines"></div>
+        <div class="summary-row"><span>Subtotal</span><span class="mono" id="checkoutSubtotal">Rp 0</span></div>
+        <div class="summary-row"><span>Ongkos Kirim</span><span class="mono" id="checkoutOngkir">Rp 0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="checkoutTotal">Rp 0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= SUCCESS VIEW ======================= -->
+  <div class="view" id="view-success">
+    <div class="checkout-success">
+      <div class="check-icon">✓</div>
+      <h2 style="font-size:1.3rem;margin-bottom:8px;">Pesanan Berhasil Dibuat</h2>
+      <p style="color:var(--text-muted);font-size:.9rem;">Terima kasih! Nomor pesanan kamu:</p>
+      <div class="order-id" id="orderIdOut">RG00000000</div>
+      <p style="color:var(--text-muted);font-size:.9rem;">Total pembayaran: <b id="orderTotalOut">Rp 0</b></p>
+      <button class="btn" id="continueShoppingBtn" style="margin-top:20px;">Lanjut Belanja</button>
+    </div>
+  </div>
+
+  </main>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h2>🧾 Keranjang</h2>
+      <button id="cartCloseBtn" aria-label="Tutup keranjang">✕</button>
+    </div>
+    <div class="invoice-strip"><span>RAISGARAGE INVOICE</span><span id="invoiceDate"></span></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary">
+      <div class="summary-row"><span>Subtotal</span><span class="mono" id="sumSubtotal">Rp 0</span></div>
+      <div class="summary-row"><span>Ongkos Kirim</span><span class="mono" id="sumOngkir">Rp 0</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+      <button class="btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>RaisGarage</h4>
+        <p>Toko online sparepart motor terpercaya. Melayani pelanggan ritel & bengkel di seluruh Indonesia sejak 2026.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <p>📍 Jl. Otomotif No. 07, Bandung</p>
+        <p>📞 0831-4125-5536</p>
+        <p>✉️ RaisGarage@email.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tautan</h4>
+        <a href="#produk" onclick="showView('home')">Produk</a>
+        <a href="#kategori" onclick="showView('home')">Kategori</a>
+        <a href=""_blank" rel="noopener">Business Overview</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 RaisGarage. All rights reserved.</div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("invoiceDate").textContent = new Date().toLocaleDateString("id-ID", { day:"2-digit", month:"short", year:"numeric" });
+  </script>
+</body>
+</html>
